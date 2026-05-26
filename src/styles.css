@@ -1,0 +1,415 @@
+@import "tailwindcss";
+
+:root {
+  color: #f8fafc;
+  background: #020617;
+  font-family:
+    Inter, "Avenir Next", "Segoe UI", Arial, sans-serif;
+  font-synthesis: none;
+  text-rendering: geometricprecision;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  background:
+    radial-gradient(circle at 70% 44%, rgb(16 185 129 / 0.17), transparent 34rem),
+    radial-gradient(circle at 88% 18%, rgb(20 184 166 / 0.09), transparent 28rem),
+    #020617;
+}
+
+body::before {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  opacity: 0.2;
+  background-image:
+    linear-gradient(rgb(148 163 184 / 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(148 163 184 / 0.12) 1px, transparent 1px);
+  background-position: right top;
+  background-size: 70px 70px;
+  mask-image: radial-gradient(circle at 76% 45%, #000 0%, transparent 60%);
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+.app-shell {
+  width: min(1440px, 100%);
+  min-height: 100vh;
+  padding: clamp(2rem, 4.5vw, 4.75rem) clamp(1.1rem, 4.5vw, 3.5rem)
+    clamp(1.4rem, 4vw, 3.5rem);
+  margin: 0 auto;
+}
+
+.app-header h1 {
+  max-width: 100%;
+  margin: 0;
+  font-size: clamp(2.2rem, 4vw, 3.35rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.055em;
+}
+
+.app-header p {
+  margin: 1.15rem 0 0;
+  color: #94a3b8;
+  font-size: clamp(1rem, 1.75vw, 1.34rem);
+  letter-spacing: -0.018em;
+}
+
+.calculator-grid {
+  display: grid;
+  grid-template-columns: minmax(315px, 0.42fr) minmax(520px, 0.68fr);
+  gap: clamp(1.15rem, 2.6vw, 2rem);
+  align-items: stretch;
+  margin-top: clamp(2.7rem, 4.2vw, 3.2rem);
+}
+
+.control-panel,
+.money-card,
+.disclaimer {
+  border: 1px solid rgb(100 116 139 / 0.55);
+  background: linear-gradient(138deg, rgb(15 23 42 / 0.84), rgb(2 12 25 / 0.94));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.025);
+  backdrop-filter: blur(10px);
+}
+
+.control-panel {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.15rem, 2vw, 1.55rem);
+  padding: clamp(1.4rem, 3vw, 2rem);
+  border-radius: 1.05rem;
+}
+
+.field-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.field-label,
+.field-title label {
+  display: block;
+  margin: 0 0 0.9rem;
+  color: #f1f5f9;
+  font-size: clamp(1rem, 1.65vw, 1.12rem);
+  font-weight: 600;
+  letter-spacing: -0.018em;
+}
+
+.field-title label {
+  margin: 0;
+}
+
+.field-meta {
+  color: #64748b;
+  font-size: 0.76rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.slider-shell {
+  padding: 1.15rem 1rem 0.8rem;
+  border: 1px solid rgb(100 116 139 / 0.5);
+  border-radius: 0.9rem;
+  background: rgb(15 23 42 / 0.5);
+}
+
+.range-input {
+  width: 100%;
+  height: 0.4rem;
+  margin: 0.65rem 0 1.4rem;
+  appearance: none;
+  cursor: pointer;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    #4ade80 0%,
+    #34d399 var(--slider-progress),
+    #283548 var(--slider-progress),
+    #283548 100%
+  );
+}
+
+.range-input::-webkit-slider-thumb {
+  width: 1.6rem;
+  height: 1.6rem;
+  appearance: none;
+  border: 3px solid #d1fae5;
+  border-radius: 50%;
+  background: #1f8068;
+  box-shadow:
+    0 0 0 5px rgb(52 211 153 / 0.1),
+    0 0 18px rgb(52 211 153 / 0.72);
+}
+
+.range-input::-moz-range-thumb {
+  width: 1.32rem;
+  height: 1.32rem;
+  border: 3px solid #d1fae5;
+  border-radius: 50%;
+  background: #1f8068;
+  box-shadow: 0 0 18px rgb(52 211 153 / 0.72);
+}
+
+.range-input:focus-visible,
+.niche-select:focus-visible {
+  outline: 2px solid #34d399;
+  outline-offset: 4px;
+}
+
+.current-views {
+  display: block;
+  width: 100%;
+  padding: 0.6rem 1rem;
+  border: 1px solid rgb(51 65 85 / 0.85);
+  border-radius: 0.65rem;
+  color: #4ade80;
+  background: rgb(15 33 40 / 0.62);
+  font-size: clamp(1.25rem, 2.4vw, 1.5rem);
+  font-weight: 600;
+  text-align: center;
+  letter-spacing: 0.01em;
+}
+
+.slider-scale {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.6rem 0.25rem 0;
+  color: #64748b;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.select-shell {
+  position: relative;
+}
+
+.niche-select {
+  width: 100%;
+  padding: 1rem 3rem 1rem 1.1rem;
+  appearance: none;
+  border: 1px solid rgb(100 116 139 / 0.5);
+  border-radius: 0.75rem;
+  color: #f8fafc;
+  background: rgb(15 23 42 / 0.48);
+  font-size: 1rem;
+}
+
+.select-arrow {
+  position: absolute;
+  top: 50%;
+  right: 1.05rem;
+  width: 1.15rem;
+  color: #cbd5e1;
+  pointer-events: none;
+  transform: translateY(-50%);
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rpm-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid rgb(100 116 139 / 0.48);
+  border-radius: 0.75rem;
+  color: #4ade80;
+  background: rgb(15 23 42 / 0.48);
+  text-align: center;
+}
+
+.rpm-card strong {
+  font-size: clamp(1.15rem, 2vw, 1.42rem);
+  font-weight: 650;
+}
+
+.rpm-card span {
+  color: #94a3b8;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.earnings-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1.05rem, 2.2vw, 1.45rem);
+}
+
+.money-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(160px, 17vw, 190px);
+  padding: clamp(1.35rem, 2.8vw, 2.05rem) 1rem;
+  border-color: rgb(52 211 153 / 0.58);
+  border-radius: 1.05rem;
+  text-align: center;
+}
+
+.money-card--featured {
+  grid-column: 1 / -1;
+  min-height: clamp(220px, 23vw, 268px);
+  border-color: rgb(52 211 153 / 0.72);
+  background:
+    radial-gradient(circle at 50% 54%, rgb(16 185 129 / 0.17), transparent 48%),
+    linear-gradient(140deg, rgb(10 28 39 / 0.9), rgb(3 18 30 / 0.94));
+}
+
+.money-card__label {
+  margin: 0 0 clamp(1.1rem, 2vw, 1.45rem);
+  color: #e2e8f0;
+  font-size: clamp(0.92rem, 1.7vw, 1.18rem);
+  font-weight: 560;
+  letter-spacing: -0.018em;
+}
+
+.money-card__amount {
+  max-width: 100%;
+  margin: 0;
+  color: #4ade80;
+  font-size: clamp(1.54rem, 3vw, 2.55rem);
+  font-weight: 690;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+  text-shadow:
+    0 0 16px rgb(74 222 128 / 0.36),
+    0 0 30px rgb(16 185 129 / 0.13);
+}
+
+.money-card__amount--animated {
+  animation: amount-enter 360ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes amount-enter {
+  from {
+    opacity: 0;
+    transform: translateY(0.45rem) scale(0.98);
+    filter: blur(2px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.money-card:not(.money-card--featured) .money-card__amount {
+  font-size: clamp(1.35rem, 2.35vw, 2.14rem);
+  white-space: nowrap;
+}
+
+.money-card--featured .money-card__amount {
+  font-size: clamp(2.15rem, 5vw, 4.3rem);
+}
+
+.disclaimer {
+  display: flex;
+  gap: 1.35rem;
+  align-items: center;
+  padding: clamp(1.1rem, 2vw, 1.55rem) clamp(1.2rem, 2.5vw, 2.05rem);
+  margin-top: clamp(2rem, 3.5vw, 2.8rem);
+  border-radius: 1rem;
+}
+
+.information-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.7rem;
+  height: 2.7rem;
+  border: 1px solid #34d399;
+  border-radius: 50%;
+  color: #34d399;
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.disclaimer p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: clamp(0.88rem, 1.55vw, 1.02rem);
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .app-shell {
+    padding-top: 2.4rem;
+  }
+
+  .calculator-grid {
+    display: flex;
+    flex-direction: column;
+    margin-top: 2.4rem;
+  }
+
+  .earnings-grid {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .money-card--featured {
+    order: -1;
+  }
+}
+
+@media (max-width: 520px) {
+  .app-shell {
+    padding-inline: 0.9rem;
+  }
+
+  .app-header p {
+    line-height: 1.55;
+  }
+
+  .control-panel {
+    padding: 1.15rem;
+  }
+
+  .money-card__amount,
+  .money-card--featured .money-card__amount {
+    overflow-wrap: anywhere;
+  }
+
+  .disclaimer {
+    align-items: flex-start;
+    gap: 0.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .money-card__amount--animated {
+    animation: none;
+  }
+}
